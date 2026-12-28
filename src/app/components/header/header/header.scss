@@ -1,234 +1,132 @@
-.header {
-  position: fixed;
+:host {
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
+  z-index: 10;
+  display: block;
+  background: var(--canvas);
+}
+
+.bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 80px; // Grossura consistente
-  padding: 0 1.5rem;
-  background-color: var(--color-accent);
-  border-bottom: 1px solid var(--color-bg);
-
-  @media (min-width: 768px) {
-    justify-content: space-between;
-    padding: 0 2.5rem;
-  }
+  gap: 16px;
+  height: 72px;
 }
 
-.bs-hamburger {
-  position: absolute;
-  left: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 28px;
-  height: 28px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-
-  span {
-    display: block;
-    height: 2px;
-    background-color: var(--color-bg);
-    transition: transform 0.25s ease, opacity 0.25s ease;
-    transform-origin: center;
-  }
-
-  &.bs-open {
-    span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    span:nth-child(2) {
-      opacity: 0;
-    }
-    span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-  }
-
-  @media (min-width: 768px) {
-    display: none;
-  }
-}
-
-.bs-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 98;
-  background-color: rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-
-  &.bs-active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-
-.bs-sheet {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 99;
-  background-color: var(--color-bg);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 1.5rem;
-  padding: 1rem 2rem 2.5rem;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
-  transform: translateY(100%);
-  transition: transform 0.25s ease;
-
-  &.bs-active {
-    transform: translateY(0);
-  }
-}
-
-.bs-handle {
-  align-self: center;
-  width: 40px;
-  height: 4px;
-  border-radius: 2px;
-  background-color: rgba(255, 255, 255, 0.3);
-  margin-bottom: 0.5rem;
-}
-
-.bs-link {
-  color: var(--color-accent);
-  text-decoration: none;
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  font-size: 20px;
-  font-weight: 400;
-  text-align: center;
-}
-
-.brand-group {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.lang-switcher-mobile {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-
-  @media (min-width: 768px) {
-    display: none;
-  }
-
-  button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--color-bg);
-    opacity: 0.4;
-    padding: 0;
-    transition: opacity 0.2s ease;
-
-    &.active {
-      opacity: 1;
-      font-weight: 600;
-    }
-
-    &:hover {
-      opacity: 0.8;
-    }
-  }
-}
-
-.lang-switcher {
-  display: none;
-  align-items: center;
-  gap: 0.25rem;
-
-  @media (min-width: 768px) {
-    display: flex;
-  }
-
-  button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--color-bg);
-    opacity: 0.4;
-    padding: 0;
-    transition: opacity 0.2s ease;
-
-    &.active {
-      opacity: 1;
-      font-weight: 600;
-    }
-
-    &:hover {
-      opacity: 0.8;
-    }
-  }
-}
-
-.lang-sep {
-  font-size: 13px;
-  color: var(--color-bg);
-  opacity: 0.4;
-}
-
-.bs-lang {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-
-  button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--color-accent);
-    opacity: 0.4;
-    padding: 0;
-    transition: opacity 0.2s ease;
-
-    &.active {
-      opacity: 1;
-      font-weight: 600;
-    }
-  }
-
-  .lang-sep {
-    color: var(--color-accent);
-  }
-}
-
-.bs-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background-color: var(--color-accent);
-  color: var(--color-bg);
-  font-size: 0.7rem;
+.logo {
+  margin-right: auto;
+  padding-block: 10px;
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1;
-  margin-left: 0.5rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.lang {
+  display: flex;
+
+  button {
+    min-width: 40px;
+    height: 44px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: var(--ink-soft);
+    font: 500 0.875rem var(--font);
+    cursor: pointer;
+  }
+
+  [aria-pressed='true'] {
+    color: var(--ink);
+    font-weight: 700;
+  }
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+
+  svg {
+    grid-area: 1 / 1;
+    width: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      opacity 0.3s,
+      rotate 0.4s;
+  }
+
+  .sun,
+  &.dark .moon {
+    opacity: 0;
+    rotate: -60deg;
+  }
+
+  &.dark .sun {
+    opacity: 1;
+    rotate: 0deg;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--surface);
+    }
+  }
+}
+
+.cta {
+  min-height: 44px;
+  padding-inline: 20px;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 620px) {
+  .bar {
+    gap: 8px;
+    height: 64px;
+  }
+
+  .cta {
+    padding-inline: 16px;
+  }
+}
+
+// Celular: a barra mostra só o outro idioma, para caber o botão de tema
+@media (max-width: 430px) {
+  .bar {
+    gap: 4px;
+  }
+
+  .lang [aria-pressed='true'] {
+    display: none;
+  }
+
+  .cta {
+    margin-left: 4px;
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 370px) {
+  .logo {
+    font-size: 1rem;
+  }
+
+  .lang button {
+    min-width: 32px;
+  }
+
+  .cta {
+    font-size: 0.875rem;
+  }
 }

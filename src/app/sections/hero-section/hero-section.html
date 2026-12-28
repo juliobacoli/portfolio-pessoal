@@ -1,6 +1,10 @@
-<section id="about" class="introduction">
-  <h1 class="introduction-title">
-    {{ 'hero.title' | translate }}<br>
-    {{ 'hero.subtitle_before' | translate }}<span class="highlight">{{ clientName() | translate }}</span>{{ 'hero.subtitle_after' | translate }}
-  </h1>
+<section id="about" class="wrap hero">
+  <h1>{{ 'hero.title' | translate }}</h1>
+  <p>
+    {{ 'hero.from' | translate }}
+    <span class="pair"><span class="mini"><img src="/icpa-mini.webp" alt="" /></span> {{ 'hero.church' | translate }}</span>
+    {{ 'hero.to' | translate }}
+    <span class="pair"><span class="mini mini--emblem"><img src="/bianka-bacoli.svg" alt="" /></span> {{ 'hero.shop' | translate }}</span>
+    {{ 'hero.rest' | translate }}
+  </p>
 </section>

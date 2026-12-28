@@ -1,11 +1,52 @@
 :root {
-  --color-bg: #0D0D1A;
-  --color-text: #E6E7D6;
-  --color-accent: #43BCC0;
-  --color-interaction: #FFE600;
+  --canvas: #f4f7f8;
+  --surface: #fff;
+  --ink: #0d0d1a;
+  --ink-soft: #414857;
+  --accent: #43bcc0;
+  --accent-ink: #0d0d1a; // texto sobre o turquesa, igual nos dois temas
+  --link: #0b696d;
+  --btn: #0d0d1a;
+  --btn-ink: #fff;
+  --pic: #e6ecee;
+  --shadow: rgb(13 13 26 / 0.22);
 
-  --font-sans: 'Inter', sans-serif;   /* nav, títulos, CTAs, bold */
-  --font-serif: 'Lora', serif;        /* hero, descrições de projetos */
+  // painel de contato
+  --talk: #43bcc0;
+  --talk-ink: #0d0d1a;
+  --field: #fff;
+  --field-line: transparent;
+  --error: #6b0a18;
+  --error-line: #8c1020;
+
+  --font: 'Figtree', system-ui, sans-serif;
+  --round: 28px;
+  --panel-round: 48px;
+  --gutter: clamp(20px, 4vw, 40px);
+  color-scheme: light;
+
+  @media (max-width: 620px) {
+    --panel-round: 28px;
+  }
+}
+
+[data-theme='dark'] {
+  --canvas: #0d0d1a;
+  --surface: #181a2b;
+  --ink: #eef2f4;
+  --ink-soft: #a9b1c0;
+  --link: #5fd0d3;
+  --btn: #eef2f4;
+  --btn-ink: #0d0d1a;
+  --pic: #23263a;
+  --shadow: rgb(0 0 0 / 0.6);
+  --talk: #12383f;
+  --talk-ink: #eef2f4;
+  --field: #0d0d1a;
+  --field-line: #6fa3a8;
+  --error: #ffb4b4;
+  --error-line: #ffb4b4;
+  color-scheme: dark;
 }
 
 *,
@@ -16,30 +57,123 @@
   padding: 0;
 }
 
-html,
-body {
-  min-height: 100%;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px; // altura do cabeçalho fixo + respiro
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--font);
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(1120px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font: 600 1rem/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Entrada suave ao rolar (directives/reveal.ts)
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.62s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.62s cubic-bezier(0.23, 1, 0.32, 1);
+
+  &--in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Troca de tema: a classe fica só durante a transição (services/theme.ts)
+.theme-swap body,
+.theme-swap body *:not(svg) {
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  // Sem Lenis, o pulo nativo da âncora precisa descontar o header fixo (80px)
-  [id] {
-    scroll-margin-top: 80px;
   }
 }

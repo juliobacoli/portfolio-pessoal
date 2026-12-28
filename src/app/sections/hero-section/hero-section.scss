@@ -1,30 +1,81 @@
-.introduction {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 6rem 1.5rem;
+.hero {
+  padding-block: clamp(56px, 10vh, 112px) clamp(56px, 9vh, 96px);
+}
 
-  @media (min-width: 768px) {
-    padding: 10rem 2.5rem;
+h1 {
+  font-size: clamp(2.375rem, 5vw, 3.75rem);
+  letter-spacing: -0.018em;
+}
+
+p {
+  max-width: 60ch;
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+// Mantém o logo e a palavra dele na mesma linha
+.pair {
+  white-space: nowrap;
+}
+
+.mini {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 2.3em;
+  height: 1.4em;
+  margin-inline: 0.1em;
+  border-radius: 99px;
+  background: #fff;
+  vertical-align: -0.36em;
+  animation: mini-open 0.8s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(13 13 26 / 0.14);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
 
-.introduction-title {
-  font-family: var(--font-serif), serif;
-  font-size: clamp(2.5rem, 8vw, 5.2rem);
-  line-height: 1.2;
-  color: var(--color-text);
-  text-align: center;
-  max-width: 1400px;
-  font-weight: 400;
-  margin: 0;
-  padding-top: 40px;
+// O arquivo traz a marca inteira; aqui aparece só o emblema
+.mini--emblem {
+  background: #fbe4d0;
+  animation-delay: 0.6s;
+
+  img {
+    inset: -0.5em auto auto -1.52em;
+    width: 5.34em;
+    height: 3.56em;
+    max-width: none;
+  }
 }
 
-.highlight {
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+@keyframes mini-open {
+  from {
+    clip-path: inset(0 50% round 99px);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0% round 99px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini {
+    animation: none;
+  }
 }

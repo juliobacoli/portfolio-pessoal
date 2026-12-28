@@ -1,4 +1,18 @@
 :host {
   display: block;
-  padding-top: 81px;
+}
+
+.skip {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 20;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: var(--btn);
+  color: var(--btn-ink);
+
+  &:focus {
+    top: 12px;
+  }
 }

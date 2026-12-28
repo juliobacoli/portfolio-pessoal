@@ -1,7 +1,14 @@
-<div id="projects" class="projects-grid">
-  @for (project of projectsService.projects; track project.url) {
-    <div class="project-wrapper">
-      <app-project-card [project]="project" />
-    </div>
-  }
-</div>
+<section id="projects" class="wrap" aria-labelledby="projects-title">
+  <h2 id="projects-title">{{ 'projects.title' | translate }}</h2>
+  <ul>
+    @for (project of projectsService.projects; track project.url) {
+      <li appReveal><app-project-card [project]="project" /></li>
+    }
+    <li appReveal>
+      <a class="next" href="#contact">
+        <h3>{{ 'cta.next' | translate }}</h3>
+        <span class="btn">{{ 'cta.button' | translate }}</span>
+      </a>
+    </li>
+  </ul>
+</section>

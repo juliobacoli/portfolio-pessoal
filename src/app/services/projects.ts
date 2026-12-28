@@ -6,7 +6,8 @@ export interface Project {
   url: string;
   imageUrl: string;
   videoUrl?: string;
-  featured?: boolean;
+  // Fundo do quadro quando a imagem é um logo (aparece inteiro, sem corte)
+  logoBackground?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -36,17 +37,14 @@ export class ProjectsService {
       description: 'projects.bianka_bacoli.description',
       url: 'https://www.bbacoli.com.br/',
       imageUrl: '/bianka-bacoli.svg',
+      logoBackground: '#fef2e7',
     },
     {
       name: 'projects.ic_pedra_angular.name',
       description: 'projects.ic_pedra_angular.description',
       url: 'https://www.icpedraangular.com.br/',
-      imageUrl: '/igreja-portfolio.webp',
-      featured: true,
+      imageUrl: '/icpa-logo.webp',
+      logoBackground: '#f7eef6',
     },
   ];
-
-  get count(): number {
-    return this.projects.length;
-  }
 }

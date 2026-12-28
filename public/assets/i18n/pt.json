@@ -1,29 +1,30 @@
 {
   "nav": {
-    "projects": "Projetos Selecionados",
-    "about": "Sobre",
-    "contact": "Fale comigo",
     "language": "Idioma",
-    "menu": "Menu",
-    "menu_open": "Abrir menu",
-    "menu_close": "Fechar menu"
+    "skip": "Pular para os projetos",
+    "dark_mode": "Modo escuro"
   },
   "hero": {
-    "title": "Um desenvolvedor sênior.",
-    "subtitle_before": "Atualmente trabalhando em projetos de ",
-    "subtitle_after": ".",
-    "client_name": "alto impacto"
+    "title": "Um Desenvolvedor Sênior.",
+    "from": "Da",
+    "church": "igreja",
+    "to": "à",
+    "shop": "loja",
+    "rest": "de cosméticos, eu tiro o seu projeto do papel."
   },
   "cta": {
-    "button": "Vamos Conversar"
+    "button": "Vamos conversar",
+    "next": "O próximo pode ser o seu."
   },
   "footer": {
     "listening_label": "Atualmente ouvindo",
     "listening_track": "você me contar sobre seu próximo projeto.",
     "location": "Feito em São Paulo",
-    "copyright": "© 2019 — 2026"
+    "copyright": "© 2019–2026"
   },
   "projects": {
+    "title": "Projetos selecionados",
+    "new_tab": "(abre em outra aba)",
     "feriados_br": {
       "name": "Feriados BR",
       "description": "Consulta de feriados nacionais do Brasil."
@@ -46,11 +47,8 @@
     }
   },
   "contact": {
-    "close": "Fechar",
-    "kicker": "Portfolio · Julio Bacoli",
     "title": "Conte-me sobre o seu projeto",
     "subtitle": "Respondo pessoalmente em até 48h.",
-    "banner_required": "Preencha os campos obrigatórios.",
     "field_name": "Nome",
     "field_email": "E-mail",
     "field_type": "Tipo",
@@ -59,17 +57,11 @@
     "field_type_project": "Projeto",
     "field_type_chat": "Conversa",
     "field_message": "Mensagem",
-    "field_message_placeholder": "Conte um pouco sobre o que você precisa...",
     "btn_retry": "Tentar novamente",
     "btn_sending": "Enviando...",
     "btn_submit": "Enviar mensagem",
     "success_title": "Mensagem enviada",
     "success_subtitle": "Responderei em breve no e-mail informado.",
-    "discard_kicker": "Atenção",
-    "discard_title": "Descartar mensagem?",
-    "discard_subtitle": "Você perderá o que digitou.",
-    "discard_confirm": "Descartar",
-    "discard_cancel": "Continuar editando",
     "error_send": "Falha no envio. Tenta novamente.",
     "error_required": "Campo obrigatório.",
     "error_email": "E-mail inválido.",
