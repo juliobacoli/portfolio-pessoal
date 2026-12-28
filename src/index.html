@@ -22,12 +22,27 @@
     <meta name="twitter:image" content="https://juliobacoli.com.br/og-image.png" />
     <meta name="twitter:title" content="Julio Bacoli" />
     <meta name="twitter:description" content="Portfólio de Julio Bacoli, desenvolvedor sênior. Projetos selecionados e contato." />
+    <meta name="theme-color" content="#f4f7f8" />
+    <script>
+      // Antes do CSS, para a página já abrir no tema certo (ver services/theme.ts)
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#0d0d1a' : '#f4f7f8';
+      })();
+    </script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <app-root></app-root>

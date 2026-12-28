@@ -1,29 +1,30 @@
 {
   "nav": {
-    "projects": "Selected Projects",
-    "about": "About",
-    "contact": "Get in touch",
     "language": "Language",
-    "menu": "Menu",
-    "menu_open": "Open menu",
-    "menu_close": "Close menu"
+    "skip": "Skip to projects",
+    "dark_mode": "Dark mode"
   },
   "hero": {
-    "title": "A senior developer.",
-    "subtitle_before": "Currently working on ",
-    "subtitle_after": " projects.",
-    "client_name": "high impact"
+    "title": "A Senior Developer.",
+    "from": "From a",
+    "church": "church",
+    "to": "to a",
+    "shop": "cosmetics",
+    "rest": "shop, I get your project off the ground."
   },
   "cta": {
-    "button": "Let's Talk"
+    "button": "Let's talk",
+    "next": "The next one could be yours."
   },
   "footer": {
     "listening_label": "Currently listening to",
     "listening_track": "you tell me about your next project.",
     "location": "Made in São Paulo",
-    "copyright": "© 2019 — 2026"
+    "copyright": "© 2019–2026"
   },
   "projects": {
+    "title": "Selected projects",
+    "new_tab": "(opens in a new tab)",
     "feriados_br": {
       "name": "Holidays BR",
       "description": "Brazilian national holidays lookup."
@@ -46,11 +47,8 @@
     }
   },
   "contact": {
-    "close": "Close",
-    "kicker": "Portfolio · Julio Bacoli",
     "title": "Tell me about your project",
     "subtitle": "I reply personally within 48h.",
-    "banner_required": "Please fill in the required fields.",
     "field_name": "Name",
     "field_email": "E-mail",
     "field_type": "Type",
@@ -59,17 +57,11 @@
     "field_type_project": "Project",
     "field_type_chat": "Just a chat",
     "field_message": "Message",
-    "field_message_placeholder": "Tell me a bit about what you need...",
     "btn_retry": "Try again",
     "btn_sending": "Sending...",
     "btn_submit": "Send message",
     "success_title": "Message sent",
     "success_subtitle": "I'll reply shortly to the e-mail provided.",
-    "discard_kicker": "Heads up",
-    "discard_title": "Discard message?",
-    "discard_subtitle": "You'll lose what you typed.",
-    "discard_confirm": "Discard",
-    "discard_cancel": "Keep editing",
     "error_send": "Failed to send. Please try again.",
     "error_required": "Required field.",
     "error_email": "Invalid e-mail.",

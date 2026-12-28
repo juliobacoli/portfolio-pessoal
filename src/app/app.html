@@ -1,9 +1,11 @@
-<app-header brandName="Julio Bacoli" [projectCount]="projectsService.count" />
+<a class="skip" href="#projects">{{ 'nav.skip' | translate }}</a>
 
-<app-hero-section clientName="hero.client_name" />
+<app-header brandName="Julio Bacoli" />
 
-<app-projects-grid />
+<main id="top">
+  <app-hero-section />
+  <app-projects-grid />
+  <app-contact-section />
+</main>
 
 <app-footer />
-
-<app-contact-modal />

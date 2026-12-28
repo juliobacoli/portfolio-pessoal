@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, doc, updateDoc, increment, setDoc, getDoc } from '@angular/fire/firestore';
+import { Firestore, doc, updateDoc, increment, setDoc } from '@angular/fire/firestore';
 
 @Injectable({ providedIn: 'root' })
 export class MetricsService {

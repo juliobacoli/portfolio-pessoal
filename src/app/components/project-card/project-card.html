@@ -1,35 +1,32 @@
-<div class="project-card" [class.project-card--featured]="project().featured">
-  <div class="placeholder-container">
-    <a [href]="project().url" target="_blank" rel="noopener" class="image-link">
-      @if (project().videoUrl) {
-        <video 
-          [src]="project().videoUrl"
-          [poster]="project().imageUrl"
-          [autoplay]="autoplay"
-          [loop]="true" 
-          [muted]="true" 
-          playsinline 
-          class="project-image">
-        </video>
-      } @else {
-        <img
-          [src]="project().imageUrl"
-          [alt]="project().name | translate"
-          loading="lazy"
-          decoding="async"
-          class="project-image"
-        />
-      }
-    </a>
-  </div>
-
-  <div class="info-container">
-    <h2 class="project-title">{{ project().name | translate }}</h2>
-    <p class="project-description">{{ project().description | translate }}</p>
-    <p class="project-link-wrapper">
-      <a [href]="project().url" target="_blank" rel="noopener" class="project-url">
-        {{ project().url }}
-      </a>
-    </p>
-  </div>
-</div>
+<a
+  class="card"
+  [href]="project().url"
+  target="_blank"
+  rel="noopener"
+  (pointerenter)="setActive(true)"
+  (pointerleave)="setActive(false)"
+  (focus)="setActive(true)"
+  (blur)="setActive(false)"
+>
+  <span class="pic" [class.pic--logo]="project().logoBackground" [style.background]="project().logoBackground">
+    @if (project().videoUrl) {
+      <video
+        #video
+        [src]="project().videoUrl"
+        [poster]="project().imageUrl"
+        [muted]="true"
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+      ></video>
+    } @else {
+      <img [src]="project().imageUrl" alt="" decoding="async" />
+    }
+  </span>
+  <h3>{{ project().name | translate }}</h3>
+  <p>{{ project().description | translate }}</p>
+  <span class="url">{{ domain() }}</span>
+  <span class="sr-only">{{ 'projects.new_tab' | translate }}</span>
+</a>
