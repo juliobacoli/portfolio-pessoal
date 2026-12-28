@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<!-- Colado no painel do EmailJS (Email Templates > Content > Code Editor).
+     Variáveis enviadas por src/app/services/contact.ts: from_name, reply_to, tipo, message -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap');
+  @media (max-width: 520px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .title { font-size: 26px !important; }
+    .btn { display: block !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .bg { background: #0d0d1a !important; }
+    .card { background: #181a2b !important; }
+    .ink, .ink a { color: #eef2f4 !important; }
+    .soft { color: #a9b1c0 !important; }
+    .box { background: #0d0d1a !important; }
+    .link { color: #5fd0d3 !important; }
+    .btn { background: #eef2f4 !important; color: #0d0d1a !important; }
+  }
+</style>
+</head>
+<body class="bg" style="margin:0; padding:0; background:#f4f7f8;">
+<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f7f8;">
+<tr><td align="center" style="padding:32px 12px;">
+  <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background:#ffffff; border-radius:28px; overflow:hidden; border-collapse:separate; font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;">
+    <tr><td class="pad" style="padding:36px 40px 34px; background:#43bcc0; border-radius:28px 28px 0 0;">
+      <p style="margin:0 0 10px; font-size:15px; line-height:1.4; font-weight:600; color:#0d0d1a;">Julio Bacoli</p>
+      <h1 class="title" style="margin:0; font-size:32px; line-height:1.15; font-weight:700; letter-spacing:-0.02em; color:#0d0d1a;">Você recebeu um novo contato</h1>
+    </td></tr>
+    <tr><td class="pad" style="padding:32px 40px 0;">
+      <p class="ink" style="margin:0; font-size:22px; line-height:1.3; font-weight:700; color:#0d0d1a;">{{from_name}}</p>
+      <p style="margin:4px 0 0; font-size:16px; line-height:1.5;"><a class="link" href="mailto:{{reply_to}}" style="color:#0b696d; font-weight:600; text-decoration:none; word-break:break-word;">{{reply_to}}</a></p>
+      <p class="soft" style="margin:14px 0 0; font-size:15px; line-height:1.5; color:#414857;">Tipo de contato: <strong class="ink" style="color:#0d0d1a;">{{tipo}}</strong></p>
+    </td></tr>
+    <tr><td class="pad" style="padding:24px 40px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+        <tr><td class="box ink" style="padding:22px 24px; background:#f4f7f8; border-radius:18px; font-size:17px; line-height:1.6; color:#0d0d1a; white-space:pre-line; word-break:break-word;">{{message}}</td></tr>
+      </table>
+    </td></tr>
+    <tr><td class="pad" style="padding:28px 40px 36px;">
+      <a class="btn" href="mailto:{{reply_to}}" style="display:inline-block; padding:16px 28px; background:#0d0d1a; border-radius:99px; font-size:16px; line-height:1; font-weight:600; text-align:center; text-decoration:none; color:#ffffff;">Responder</a>
+    </td></tr>
+  </table>
+  <p class="soft" style="margin:20px 0 0; font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif; font-size:14px; line-height:1.5; color:#414857;">Enviado pelo formulário do portfólio</p>
+</td></tr>
+</table>
+</body>
+</html>
