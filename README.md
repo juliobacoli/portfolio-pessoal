@@ -1,59 +1,45 @@
-# PortfolioPessoal
+# Portfólio de Julio Bacoli
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Site pessoal com projetos selecionados e formulário de contato: [juliobacoli.com.br](https://juliobacoli.com.br/).
 
-## Development server
+- Português e inglês
+- Modo claro e escuro
+- Contato gravado no Firestore e avisado por e-mail (EmailJS)
 
-To start a local development server, run:
+## Tecnologias
 
-```bash
-ng serve
-```
+Angular 21, SCSS, ngx-translate, Firebase (Firestore) e EmailJS. Em produção, um servidor Express (`server.js`) entrega o build com os headers de segurança, no Railway.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Começar
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requer Node 24 e um `.env` na raiz, preenchido a partir do `.env.example`.
 
 ```bash
-ng generate component component-name
+npm install
+node scripts/set-env.js
+npx ng serve
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre em `http://localhost:4205`.
 
-```bash
-ng generate --help
-```
+## Comandos
 
-## Building
+| Comando | O que faz |
+|---|---|
+| `npx ng serve` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção em `dist/` |
+| `npm start` | Serve o build pronto em `http://localhost:8080` |
+| `npm test` | Testes (Vitest) |
+| `npm run lint` | ESLint |
 
-To build the project run:
+## Onde fica cada coisa
 
-```bash
-ng build
-```
+| Caminho | Conteúdo |
+|---|---|
+| `src/app/services/projects.ts` | Lista de projetos |
+| `public/assets/i18n/` | Textos em português e inglês |
+| `src/styles.scss` | Cores dos dois temas e estilos comuns |
+| `src/app/sections/` | Abertura, projetos e contato |
+| `src/app/services/contact.ts` | Envio do formulário |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Teste no celular, variáveis de ambiente e regras de commit: [DEV.md](DEV.md).
