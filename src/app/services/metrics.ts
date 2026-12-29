@@ -29,9 +29,9 @@ export class MetricsService {
       await updateDoc(docRef, {
         contador_visitas: increment(1)
       });
-    } catch (error: any) {
+    } catch (error) {
       // Se o documento não existir (erro 404/not-found), cria ele
-      if (error.code === 'not-found') {
+      if ((error as { code?: string }).code === 'not-found') {
         await setDoc(docRef, { contador_visitas: 1 });
       } else {
         throw error;
